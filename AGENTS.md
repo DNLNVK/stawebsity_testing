@@ -1,16 +1,19 @@
 ## Centrální koncepce (povinné načtení)
-Před každým vývojovým úkolem načti aktuální `docs/development/MASTER_PLAN.md` z `DNLNVK/ckait-tp00`, větev main: https://github.com/DNLNVK/ckait-tp00/blob/main/docs/development/MASTER_PLAN.md . Dodržuj jeho postup, koordinaci Issues v obou repozitářích a integrační protokol. Pokud dokument nelze načíst, nezapisuj změny. Detailní lokální pravidla zůstávají platná; při rozporu zastav a vyžádej rozhodnutí.
+Před každým vývojovým úkolem načti aktuální `docs/development/MASTER_PLAN.md` z `DNLNVK/stawebsity`, větev main: https://github.com/DNLNVK/stawebsity/blob/main/docs/development/MASTER_PLAN.md . Dodržuj jeho postup, koordinaci Issues v obou repozitářích a integrační protokol. Pokud dokument nelze načíst, nezapisuj změny. Detailní lokální pravidla zůstávají platná; při rozporu zastav a vyžádej rozhodnutí.
+
+## Centrální kompetenční brána (povinná pro každý projektový požadavek)
+Načti aktuální [CHAT_RESPONSIBILITIES.md](https://github.com/DNLNVK/stawebsity/blob/main/docs/development/CHAT_RESPONSIBILITIES.md) z hlavního repozitáře spolu s MASTER_PLAN, i při „OK“, „pokračuj“, konzultaci a návrhu. Urči vlastní roli a kompetenci. Úkol mimo ni neprováděj; uveď přesný název odpovědného chatu, důvod, stručné zadání k předání a ověřené Issue, pokud existuje. Při nejasnosti koordinuj s Overview (projektový manažer). Při nedostupnosti dokumentace nezapisuj změny. Pravomoci a výjimky pouze podle centrálního řádu; stávající lokální pravidla a schválení zůstávají závazná.
 
 # BuildIQ – společný vývoj
 Platí pro všechny vývojové chaty a agenty, kteří zapisují do tohoto repozitáře.
 
-1. Před zahájením načti aktuální `main`, verzi v HTML a [otevřené Issues](https://github.com/DNLNVK/buildiq-testing/issues?q=is%3Aissue+is%3Aopen). Prověř dostupný kontext ostatních chatů.
+1. Před zahájením načti aktuální `main`, verzi v HTML a [otevřené Issues](https://github.com/DNLNVK/stawebsity_testing/issues?q=is%3Aissue+is%3Aopen). Prověř dostupný kontext ostatních chatů.
 2. Pokud existuje překrývající se úkol IN PROGRESS, nezasahuj do jeho souborů bez koordinace. Nezavírej cizí rozpracované úkoly. Otevři vlastní Issue s názvem `[IN PROGRESS]`, vlastníkem (chat/modul), výchozím SHA, seznamem dotčených souborů a cílem. Znovu zkontroluj otevřené úkoly.
 3. Vždy pracuj z nejnovějšího commitu, nikoliv ze starého prototypu. Zachovej změny dalších chatů, data, výpočty a vizuály. Nepřepisuj neznámé části.
 4. Před vydáním proveď regresní kontrolu. U nových funkcí přidej testy. Zaznamenej skutečně provedené kontroly a neověřené části.
 5. Bezprostředně před zápisem načti aktuální SHA a otevřené Issues. Pokud se head změnil, stáhni rozdíl, spoj změny a znovu otestuj. Aktualizuj ref pouze s expected_sha, bez force push. Při konfliktu se zastav a koordinuj.
 6. Verzi odvoď z nejnovější verze (`0.0.010tst` atd.), zvyš ji jednou, sjednoť viditelnou verzi v aplikaci a archivuj v testing/versions.md. Úkol uzavři až po ověření zápisu; uveď SHA, verzi a výsledky testů. Při blokaci ponech Issue otevřené a popiš důvod.
-7. Produkční repozitář `DNLNVK/ckait-tp00` neupravuj bez výslovného souhlasu.
+7. Produkční repozitář `DNLNVK/stawebsity` neupravuj bez výslovného souhlasu.
 
 Registr je kooperativní, nikoliv automatický zámek živých chatů. Bez registrace práce nelze zjistit neuložené změny. Nikdy nezveřejňuj citlivá data v Issues (repozitář je veřejný).
 
