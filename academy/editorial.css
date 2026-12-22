@@ -154,3 +154,41 @@
 }
 @media(max-width:1199px){.biq-academy #studyRail{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}}
 @media(max-width:700px){.biq-academy #studyRail{grid-template-columns:1fr}.biq-academy .study-overview{grid-template-columns:104px minmax(0,1fr)}}
+
+/* Private Academy account controls in the upper-left utility area. */
+.biq-academy .academy-account{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:0 12px;
+ max-width:1480px;
+ margin-inline:auto;
+ padding-inline:5%;
+ border-bottom:1px solid var(--border);
+ background:var(--paper);
+ color:var(--quiet);
+ font-size:12px;
+}
+.biq-academy .academy-account-status{
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+.biq-academy .academy-account-status:empty{display:none}
+.biq-academy .academy-account form{margin:0}
+.biq-academy .academy-account button{
+ min-height:44px;
+ padding:4px 8px;
+ border:1px solid transparent;
+ background:transparent;
+ color:var(--primary);
+ font:inherit;
+ font-weight:650;
+}
+.biq-academy .academy-account-choices{
+ display:flex;
+ flex:1 0 100%;
+ flex-wrap:wrap;
+ gap:4px 8px;
+ padding-bottom:8px;
+}
+.biq-academy .academy-account-choices button{border-color:var(--border)}
