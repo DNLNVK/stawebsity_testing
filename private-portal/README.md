@@ -1,0 +1,14 @@
+# Neveřejný testovací portál staWEBsity
+
+`node private-portal/build.mjs` (Node.js 24) sestaví rozcestník a modul Geometrie a kubatury do `private-portal/site/`. Výstup obsahuje pouze soubory portálu a kalkulaček. Tlačítko Academy vede přímo na stávající chráněný testovací Worker. Doposud uložený pokrok, cookies, účet a data Academy používají původní adresu. Odkaz na Legislativní centrum je v tomto náhledu neaktivní, protože původní GitHub Pages mají být uzavřeny. Aplikační verze odpovídá zdrojovému testovacímu portálu.
+
+Z kořene repozitáře spusť `npm ci --prefix private-portal`, `node private-portal/build.mjs` a `node --test private-portal/*.test.mjs kalkulacky/*.test.mjs`. Autorizační test používá lokální podpisové klíče a simulovanou odpověď JWKS. Ověřuje stejnou hlavičku jako živý Worker, bez `ctx.access`, které router Cloudflare Static Assets nepředává.
+
+## Předání Infrastructure
+
+1. Po schválení vlastníkem připrav samostatný Worker `stawebsity-test-portal` bez D1, Supabase, produkčních vazeb a bez automatického Git buildu. Výchozí konfigurace neotvírá žádnou trasu a vypíná `workers.dev` i preview URL.
+2. Zachovej Cloudflare Access pro celý Worker (All traffic), pravidlo Allow jen pro e-mail vlastníka, bez Bypass. Před nasazením a opětovným připojením trasy ověř nastavení neveřejných runtime hodnot `PORTAL_ACCESS_AUD` a `PORTAL_OWNER_EMAIL` a přidej `PORTAL_ACCESS_ISSUER` přesně jako `https://<team>.cloudflareaccess.com` bez koncového lomítka. Použij doménu týmu z Cloudflare Zero Trust. Worker použije pouze JWKS z této domény a před vydáním každého souboru ověří podpis RS256, identifikátor klíče, vydavatele, publikum, časovou platnost, typ aplikačního tokenu a e-mail vlastníka. Při chybě ověření odmítne přístup. Zachovej `run_worker_first=true`. Viz [ověřování JWT Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
+3. Po ověření Access připoj schválenou samostatnou testovací HTTPS adresu. Z anonymní relace ověř kořen, kalkulačku, JS/CSS a obrázky. Žádná cesta, náhled ani alternativní hostname nesmí vracet obsah bez autorizace. Ověř zamítnutí jiného účtu a funkčnost vlastníka na skutečném PC a mobilu, včetně výpočtu a tisku.
+4. Z obou zařízení otevři Academy odkaz, ověř původní přihlášení nebo očekávanou výzvu po vypršení relace, zachování existujícího pokroku a synchronizaci. Před uzavřením Pages zaznamenej výsledky do #41 a DNLNVK/stawebsity#29. Při problému odpoj pouze novou trasu portálu a ponech stávající chráněnou Academy. Neobnovuj veřejnou kopii jako náhradu.
+
+Varianty loga jsou kopie schváleného masteru z hlavního repozitáře, revize manuálu 02. Zachované technické identifikátory zahrnují stávající Academy hostname, testovací klíč motivu a cestu ke skice kvůli kompatibilitě podle NAME-01.
